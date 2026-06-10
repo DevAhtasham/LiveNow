@@ -1,0 +1,86 @@
+{
+  "name": "livenow-preview",
+  "displayName": "LiveNow Preview",
+  "description": "Live preview for web components and pages with automatic dev server detection",
+  "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/livenow-preview"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:livenow.preview"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "livenow.preview",
+        "title": "LiveNow Preview",
+        "category": "LiveNow"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "livenow.preview",
+          "when": "resourceExtname =~ /\\.(tsx|jsx|ts|js|vue|svelte|html)$/",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "livenow.preview",
+          "when": "resourceExtname =~ /\\.(tsx|jsx|ts|js|vue|svelte|html)$/",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "LiveNow",
+      "properties": {
+        "livenow.ports": {
+          "type": "array",
+          "default": [
+            3000,
+            5173,
+            8080,
+            4173,
+            8000,
+            9000
+          ],
+          "description": "Ports to check for running dev servers"
+        },
+        "livenow.autoStartServer": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start dev server if none is running"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/cross-spawn": "^6.0.6",
+    "@types/express": "^4.17.21",
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "@babel/standalone": "^7.23.6",
+    "cross-spawn": "^7.0.3",
+    "express": "^4.18.2",
+    "fs-extra": "^11.1.1"
+  }
+}
